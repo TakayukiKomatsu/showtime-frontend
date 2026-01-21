@@ -8,5 +8,5 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('fishing-frontend');
+  protected readonly title = signal('showtime-frontend');
 }
