@@ -1,1 +1,138 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+// Netflix-inspired dark theme palette
+$netflix-red: (
+  50: #ffebee,
+  100: #ffcdd2,
+  200: #ef9a9a,
+  300: #e57373,
+  400: #ef5350,
+  500: #e50914,
+  600: #e53935,
+  700: #d32f2f,
+  800: #c62828,
+  900: #b71c1c,
+  contrast: (
+    50: rgba(black, 0.87),
+    100: rgba(black, 0.87),
+    200: rgba(black, 0.87),
+    300: rgba(black, 0.87),
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  )
+);
+
+$netflix-dark: (
+  50: #424242,
+  100: #3d3d3d,
+  200: #333333,
+  300: #2d2d2d,
+  400: #262626,
+  500: #1a1a1a,
+  600: #141414,
+  700: #0f0f0f,
+  800: #0a0a0a,
+  900: #000000,
+  contrast: (
+    50: white,
+    100: white,
+    200: white,
+    300: white,
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+  )
+);
+
+html {
+  height: 100%;
+  @include mat.theme((
+    color: (
+      theme-type: dark,
+      primary: mat.$red-palette,
+      tertiary: mat.$orange-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+body {
+  color-scheme: dark;
+  background-color: #141414;
+  color: #ffffff;
+  font-family: 'Roboto', 'Helvetica Neue', sans-serif;
+  margin: 0;
+  height: 100%;
+}
+
+// Global styles
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: #e50914;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Custom scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e50914;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f40612;
+}
+
+// Material overrides for Netflix theme
+.mat-mdc-card {
+  background-color: #1f1f1f !important;
+  border-radius: 8px;
+}
+
+.mat-mdc-raised-button.mat-primary {
+  background-color: #e50914 !important;
+}
+
+.mat-mdc-fab.mat-primary {
+  background-color: #e50914 !important;
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: #333333 !important;
+}
+
+// Snackbar
+.mat-mdc-snack-bar-container {
+  &.success-snackbar {
+    --mdc-snackbar-container-color: #4caf50;
+    --mat-snack-bar-button-color: #ffffff;
+  }
+
+  &.error-snackbar {
+    --mdc-snackbar-container-color: #e50914;
+    --mat-snack-bar-button-color: #ffffff;
+  }
+}

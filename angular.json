@@ -2,11 +2,12 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": false
   },
   "newProjectRoot": "projects",
   "projects": {
-    "fishing-frontend": {
+    "showtime-frontend": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -61,10 +62,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "fishing-frontend:build:production"
+              "buildTarget": "showtime-frontend:build:production"
             },
             "development": {
-              "buildTarget": "fishing-frontend:build:development"
+              "buildTarget": "showtime-frontend:build:development"
             }
           },
           "defaultConfiguration": "development"
